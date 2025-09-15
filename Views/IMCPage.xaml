@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="CalculadoraIMCApp.Views.IMCPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CalculadoraIMCApp.ViewModels"
+             Title="Calculadora IMC">
+
+    <ContentPage.BindingContext>
+        <vm:IMCViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="30,0" VerticalOptions="Center">
+
+            <Label Text="Calculadora de IMC"
+                   FontSize="32"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Peso (libras):"
+                   FontSize="18" />
+
+            <Entry Text="{Binding Peso}"
+                   Keyboard="Numeric"
+                   Placeholder="Ingrese su peso en libras" />
+
+            <Label Text="Estatura (metros):"
+                   FontSize="18" />
+
+            <Entry Text="{Binding Estatura}"
+                   Keyboard="Numeric"
+                   Placeholder="Ingrese su estatura en metros" />
+
+            <Button Text="Calcular IMC"
+                    Command="{Binding CalcularIMCCommand}"
+                    BackgroundColor="Blue"
+                    TextColor="White" />
+
+            <Label Text="{Binding ResultadoIMC}"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="{Binding Categoria}"
+                   FontSize="18"
+                   HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
